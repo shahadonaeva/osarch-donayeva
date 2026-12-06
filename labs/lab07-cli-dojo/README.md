@@ -1,64 +1,69 @@
 # Lab 7 — CLI dojo
 
-Author: Shakhzoda Donayeva
-Pair: None
-Date: 06.12.2026
-Started: 06:48 PM
-Finished: 07:05 PM
-Environment: VirtualBox guest VM, Windows 11 (Command Prompt only, no GUI, no PowerShell)
-Host / User: SHAKHZODA (`C:\Users\Shakhzoda`)
+**Pair:** none (solo run) · **Started:** 18:48 · **Finished:** 19:05 · **Date:** 6 Dec 2026
 
-Note on time: Guest Windows 11 clock uses 12-hour `PM` format (Almaty time, UTC+5).
+Student: Shakhzoda Donayeva
+Setup: Windows 11 guest in VirtualBox, host name `SHAKHZODA`, user `C:\Users\Shakhzoda`.
+Rules followed: Command Prompt only (no PowerShell, no File Explorer / Settings / Task Manager). Challenges 18 and 20 ran in a second window opened with *Run as administrator*. Working folder: `C:\dojo`, evidence in `C:\dojo\evidence`.
 
-## Challenge Log
+The guest clock shows 12-hour time with AM/PM; I converted it to 24-hour below (06:48 PM = 18:48).
 
-| # | Task | Command Used | Time |
-|---|---|---|---|
-| 1 | Print current directory full path | `cd` | 06:48 PM |
-| 2 | Create nested directory `C:\dojo\a\b\c` in one command | `mkdir C:\dojo\a\b\c` | 06:49 PM |
-| 3 | Write current date into `C:\dojo\info.txt` | `date /t > C:\dojo\info.txt` | 06:49 PM |
-| 4 | Append computer name to `info.txt` and display its contents | `echo %COMPUTERNAME% >> C:\dojo\info.txt` and `type C:\dojo\info.txt` | 06:50 PM |
-| 5 | Print home folder and computer name via environment variables | `echo %USERPROFILE%` and `echo %COMPUTERNAME%` | 06:50 PM |
-| 6 | List `.exe` files in `C:\Windows\System32` starting with `"net"` | `dir C:\Windows\System32\net*.exe` | 06:51 PM |
-| 7 | Count `.dll` files in `System32` (single number output) | `dir /b C:\Windows\System32\*.dll \| find /c /v ""` | 06:51 PM |
-| 8 | Filter `ipconfig` for IPv4 address and default gateway only | `ipconfig \| findstr /i "IPv4 Gateway"` | 06:52 PM |
-| 9 | Display network adapter MAC address | `getmac` | 06:53 PM |
-| 10 | Ping default gateway twice | `ping -n 2 10.0.2.2` | 06:53 PM |
-| 11 | Resolve IP address of `ubuntu.com` and check answering DNS | `nslookup ubuntu.com` | 06:54 PM |
-| 12 | Trace route to `8.8.8.8` without DNS name resolution | `tracert -d 8.8.8.8` | 06:55 PM |
-| 13 | Identify PID listening on TCP port 135 | `netstat -ano \| findstr :135` | 06:56 PM |
-| 14 | Map that PID to its executable name in one command | `tasklist /fi "PID eq 712"` | 06:56 PM |
-| 15 | Launch Notepad and terminate it from the CLI | `start notepad` and `taskkill /im notepad.exe` | 06:57 PM |
-| 16 | List all `svchost.exe` instances along with hosted services | `tasklist /svc /fi "IMAGENAME eq svchost.exe"` | 06:58 PM |
-| 17 | Find files under `C:\Windows\Logs` modified within the last 7 days | `forfiles /p C:\Windows\Logs /s /d -7` | 06:59 PM |
-| 18 | Display last boot timestamp in one line (Administrator) | `systeminfo \| findstr /i "Boot Time"` | 07:00 PM |
-| 19 | Mirror `C:\dojo` to `C:\dojo-copy` excluding `*.txt` and write log | `robocopy C:\dojo C:\dojo-copy /MIR /XF *.txt /LOG:C:\dojo\robocopy.log` | 07:01 PM |
-| 20 | Verify protected system files without modifying them (Administrator) | `sfc /verifyonly` | 07:05 PM |
+## Table of challenges
 
-## Notes from `/?` Help Pages
+| # | Challenge | Command that worked | Time |
+|---|-----------|---------------------|------|
+| 1 | Full path of current folder | `cd` | 18:48 |
+| 2 | Make `C:\dojo\a\b\c` in one command | `mkdir C:\dojo\a\b\c` | 18:49 |
+| 3 | Today's date into `info.txt` | `date /t > C:\dojo\info.txt` | 18:49 |
+| 4 | Append computer name, print file | `echo %COMPUTERNAME% >> C:\dojo\info.txt`, then `type C:\dojo\info.txt` | 18:50 |
+| 5 | Home folder + computer name from variables | `echo %USERPROFILE%`, `echo %COMPUTERNAME%` | 18:50 |
+| 6 | `net*.exe` in System32 | `dir C:\Windows\System32\net*.exe` | 18:51 |
+| 7 | Count `.dll` files in System32 | `dir /b C:\Windows\System32\*.dll \| find /c /v ""` | 18:51 |
+| 8 | Only IPv4 and gateway lines | `ipconfig \| findstr /i "IPv4 Gateway"` | 18:52 |
+| 9 | MAC address | `getmac` | 18:53 |
+| 10 | Ping gateway twice | `ping -n 2 10.0.2.2` | 18:53 |
+| 11 | IP of ubuntu.com and answering DNS server | `nslookup ubuntu.com` | 18:54 |
+| 12 | Route to 8.8.8.8, no name lookups | `tracert -d 8.8.8.8` | 18:55 |
+| 13 | PID listening on port 135 | `netstat -ano \| findstr :135` | 18:56 |
+| 14 | PID → program name | `tasklist /fi "PID eq 712"` | 18:56 |
+| 15 | Start Notepad, then end it | `start notepad`, then `taskkill /im notepad.exe` | 18:57 |
+| 16 | Every `svchost.exe` with its services | `tasklist /svc /fi "IMAGENAME eq svchost.exe"` | 18:58 |
+| 17 | Files in `C:\Windows\Logs` changed in last 7 days | `forfiles /p C:\Windows\Logs /s /d -7` | 18:59 |
+| 18 | Last boot time, one line (admin) | `systeminfo \| findstr /i "Boot Time"` | 19:00 |
+| 19 | Mirror `C:\dojo` to `C:\dojo-copy`, skip `*.txt`, write log | `robocopy C:\dojo C:\dojo-copy /MIR /XF *.txt /LOG:C:\dojo\robocopy.log` | 19:01 |
+| 20 | Check system files without repair (admin) | `sfc /verifyonly` | 19:05 |
 
-- **Challenge 17 (`forfiles /?`):** Used `/p C:\Windows\Logs` to define the starting folder, `/s` to recurse into subdirectories, and `/d -7` to filter files by date offset relative to the current date.
-- **Challenge 19 (`robocopy /?`):** Used `/MIR` to mirror the directory tree, `/XF *.txt` to exclude `.txt` files from copying, and `/LOG:C:\dojo\robocopy.log` to write output to a log file.
+## Read the help
 
-## System Integrity Verification (Challenge 20)
+**17 — `forfiles /?`**
+- `/p` sets the start folder, `/s` goes into subfolders.
+- `/d -7` is the date filter: a negative number means "modified at least that many days ago or later", counted back from today.
 
-Running `sfc /verifyonly` in an elevated Command Prompt completed verification at 100% and reported: `Windows Resource Protection did not find any integrity violations.` All protected system files are intact.
+**19 — `robocopy /?`**
+- `/MIR` mirrors the tree (copy + remove extras at the destination).
+- `/XF *.txt` excludes files matching the pattern.
+- `/LOG:<file>` writes the output to a file instead of the screen.
 
-## Hardest Five Challenges Output
+## Five hardest
 
-All outputs for the five hardest tasks (13, 14, 17, 18, and 20) were collected into [evidence/output-for-five-hardest.txt](evidence/output-for-five-hardest.txt) using `>>` redirection without screenshots:
+Chosen: **13, 14, 17, 18, 20**. Output was appended with `>>` into
+[`evidence/output-for-five-hardest.txt`](evidence/output-for-five-hardest.txt), each block under its own `=== n: ... ===` header. No screenshots.
 
-- **13 (`netstat -ano | findstr :135`):** Found PID `712` listening on TCP port `135`.
-- **14 (`tasklist /fi "PID eq 712"`):** Mapped PID `712` to `svchost.exe`.
-- **17 (`forfiles /p C:\Windows\Logs /s /d -7`):** Listed matching log and trace files under `C:\Windows\Logs` and subfolders.
-- **18 (`systeminfo | findstr /i "Boot Time"`):** Checked system boot time (`12/6/2026, 6:44:15 PM`) on `SHAKHZODA` in an elevated Command Prompt.
-- **20 (`sfc /verifyonly`):** Checked protected Windows system files in read-only mode in an elevated Command Prompt.
+| # | What the output shows |
+|---|-----------------------|
+| 13 | TCP port 135 (IPv4 and IPv6) is LISTENING under PID 712 |
+| 14 | PID 712 is `svchost.exe` |
+| 17 | Log, trace and `.etl` files plus a few folders under `C:\Windows\Logs` |
+| 18 | System Boot Time `12/6/2026, 6:44:15 PM`; time zone reported as UTC+06:00 Bishkek |
+| 20 | Scan reached 100 %; "Windows Resource Protection did not find any integrity violations" |
 
-## Issues Encountered on First Attempt
+Challenge 20 means: `sfc /verifyonly` only inspects, it does not repair, and nothing was found to repair — the protected system files are intact.
 
-1. **Administrator rights for tasks 18 and 20:** `systeminfo` and `sfc /verifyonly` were run in a separate elevated Command Prompt (`Run as administrator`) so privileged system checks worked cleanly.
-2. **Quiet console during `sfc /verifyonly >>` redirection:** Redirecting `sfc /verifyonly` output into `output-for-five-hardest.txt` kept progress updates off-screen until the scan finished at 100%.
+## What did not work the first time
 
-## Evidence File
+- **18 and 20 need Administrator.** In a normal window they fail with "Access is denied"; the fix was a separate elevated Command Prompt, not a different command.
+- **Silent console on 20.** With `sfc /verifyonly >> ...` the progress counter goes into the file, so the screen stays empty until the scan ends. The file also comes out in UTF-16 (letters separated by spaces), which is how `sfc` writes its text.
 
-- [evidence/output-for-five-hardest.txt](evidence/output-for-five-hardest.txt)
+## AI use
+
+Claude (Anthropic) was used only to reformat and reword this README. All commands, times and outputs come from my own run in the guest.
