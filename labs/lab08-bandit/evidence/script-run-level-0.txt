@@ -1,0 +1,4 @@
+$ printf 'whoami\nexit\n' | ./scripts/bandit.sh 0
+[Last line of stdout, login banner omitted]
+bandit0
+exit code: 0
