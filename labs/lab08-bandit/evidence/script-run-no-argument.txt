@@ -1,0 +1,27 @@
+$ ./scripts/bandit.sh
+Usage: ./scripts/bandit.sh <level> (0-12)
+exit code: 1
+
+$ ./scripts/bandit.sh abc
+Error: level must contain digits only.
+exit code: 1
+
+$ ./scripts/bandit.sh 13
+Error: use a level from 0 to 12 without leading zeros.
+exit code: 1
+
+$ ./scripts/bandit.sh 5 6
+Usage: ./scripts/bandit.sh <level> (0-12)
+exit code: 1
+
+$ ./scripts/bandit.sh ''
+Error: level must contain digits only.
+exit code: 1
+
+$ ./scripts/bandit.sh -1
+Error: level must contain digits only.
+exit code: 1
+
+$ ./scripts/bandit.sh 05
+Error: use a level from 0 to 12 without leading zeros.
+exit code: 1
