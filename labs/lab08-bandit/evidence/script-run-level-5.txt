@@ -1,0 +1,3 @@
+$ printf 'whoami\nexit\n' | ./scripts/bandit.sh 5 | tail -n 1
+bandit5
+exit code: 0
